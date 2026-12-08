@@ -1,6 +1,6 @@
 # Other references used:
 # https://lectures.scientific-python.org/intro/language/exceptions.html
-# # Computer Scripting Techniques with Python (1st ed.), Ch 11.2.3, 12.4.4
+# # Computer Scripting Techniques with Python (1st ed.), 12.4.4
 
 import json
 import os
@@ -10,6 +10,7 @@ from expense import Expense
 class JSONStorage:
     def __init__(self, filename):
         self.filename = filename
+
 
     def save_all(self, expenses):
         """ Write all of the expenses to the JSON file """
@@ -31,6 +32,7 @@ class JSONStorage:
             raise OSError(
                 f"Could not save '{self.filename}': {error}"
             ) from error
+
 
     def load_all(self):
         """ Read all of the JSON file and return a list of Expense objects """
