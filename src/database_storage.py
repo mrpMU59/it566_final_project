@@ -38,4 +38,9 @@ class DatabaseStorage:
                 connection.close()
 
 
-    def get_category_id(self):
+    def get_category_id(self, cursor, name):
+        cursor.execute("SELECT INTO categories (name) VALUES (%s)", (name,))
+        
+        return cursor.lastrowid # https://dev.mysql.com/doc/connector-python/en/connector-python-example-cursor-transaction.html
+
+    
