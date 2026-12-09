@@ -1,0 +1,13 @@
+# https://pyyaml.org/wiki/PyYAMLDocumentation
+
+# Default file names
+files:
+  json: data/expenses.json
+  csv: data/expenses.csv
+
+database:
+  host: localhost
+  port: 8889
+  database: expense_tracker
+  user: expense_tracker_user
+  password: ""
