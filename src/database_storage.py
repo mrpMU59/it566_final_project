@@ -43,4 +43,31 @@ class DatabaseStorage:
         
         return cursor.lastrowid # https://dev.mysql.com/doc/connector-python/en/connector-python-example-cursor-transaction.html
 
-    
+
+    def load_all(self):
+        connection = None
+        
+        try:
+            connection = mysql.connector.connect(**self.settings) # settings listed from the config yaml file
+            cursor = connection.cursor()
+
+            cursor.execute(
+                "SELECT expenses.expense_date, categories.name, expenses.description, expenses.amount "
+                "FROM expenses "
+                "JOIN categories ON categories.id = expenses.categories_id "
+                "ORDER BY expenses.expense_date, expenses.id"
+            )
+
+            expenses = []
+            for row in cursor.fetchall():
+                expenses.append(Expense(row[0], row[1], row[2], float(row[3])))
+                return expenses
+
+        except mysql.connector.Error as error:
+            raise mysql.connector.Error(
+                f"Could not load from the database. ({error})"
+            ) from error
+
+        finally:
+            if connection is not None:
+                connection.close()
