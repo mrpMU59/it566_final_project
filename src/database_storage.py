@@ -5,3 +5,37 @@ from expense import Expense
 class DatabaseStorage:
     def __init__(self, settings):
         self.settings = settings # connection settings
+
+
+    def save_all(self, expenses):
+        """ Replaces everything in the database with the given expenses. """
+        connection = None
+
+        try:
+            connection = mysql.connector.connect(**self.settings) # settings listed from the config yaml file
+            cursor = connection.cursor()
+
+            cursor.execute("DELETE FROM expenses") # Computer Scripting Techniques with Python (1st ed.), Ch 23
+
+            for expense in expenses:
+                category_id = self.get_category_id(cursor, expense.category)
+                cursor.execute("INSERT INTO expenses "
+                               "(expense_date, category_id, description, amount) "
+                               "VALUES (%s, %s, %s, %s)", # Computer Scripting Techniques with Python (1st ed.), Ch 23
+                               (expense.date, category_id, expense.description, expense.amount))
+
+            connection.commit()
+
+        except mysql.connector.Error as error: 
+            if connection is not None and connection.is_connected():
+                connection.rollback()
+            raise mysql.connector.Error(
+                f"Could not save to the database. ({error})"
+            ) from error
+
+        finally:
+            if connection is not None:
+                connection.close()
+
+
+    def get_category_id(self):
