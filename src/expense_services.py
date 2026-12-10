@@ -48,3 +48,11 @@ class ExpenseServices:
 
         results.sort(key=get_date) # https://docs.python.org/3/builtins/stdtypes.html#list.sort
         return results
+
+
+    def get_total(self, expenses):
+        total = 0
+        
+        for expense in expenses:
+            total = total + expense.amount
+        return total
