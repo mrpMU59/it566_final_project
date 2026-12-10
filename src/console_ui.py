@@ -110,3 +110,29 @@ class ConsoleUI:
             print(expense)
         print("-" * 60)
         print(f"Total: {self.service.get_total(expenses):.2f}")
+
+
+    def open_expenses(self):
+        print("Open expenses from:")
+        print("  1. A JSON file")
+        print("  2. The database")
+        print("  3. Cancel")
+
+        try:
+            choice = input("Choice: ")
+        except ValueError:
+            print("Please choose 1, 2, or 3.")
+
+        if choice == "3":
+            return
+
+        
+        if choice == "1":
+            filename = self.ask_filename("File to open: ", self.json_file)
+            self.service.load_from_file(filename)
+        else:
+            self.service.load_from_database()
+
+        print(f"Loaded {self.service.count()} expenses.")
+        
+        
