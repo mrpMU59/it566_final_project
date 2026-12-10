@@ -80,3 +80,19 @@ class ConsoleUI:
             return default
         
         return name
+
+
+    def add_expense(self):
+        date = self.ask_date("Date (YYYY-MM-DD): ", required=True)
+        category = input("Category: ")
+        description = input("Description: ")
+        amount = self.ask_amount()
+
+        try:
+            self.service.add_expense(date, category, description, amount)
+            print("Expense added!")
+        except ValueError as error:
+            print(f"Could not add the expense: {error}")
+
+
+    
