@@ -71,4 +71,12 @@ class ConsoleUI:
         category = input("Category: ").strip()
 
         return start, end, category
-    
+
+
+    def ask_filename(self, response, default):
+        name = input(f"{response} (press Enter for {default}): ").strip()
+
+        if name == "":
+            return default
+        
+        return name
