@@ -50,3 +50,17 @@ class ConsoleUI:
                 return datetime.strptime(text, "%Y-%m-%d").date()
             except ValueError:
                 print("Please use the format YYYY-MM-DD (example: 2026-09-15).")
+
+
+    def ask_amount(self):
+        while True:
+            try:
+                amount = float(input("Amount: "))
+                if amount > 0:
+                    return amount
+            except ValueError:
+                pass
+            print("Please type a number greater than zero (example: 12.50).")
+
+
+    
