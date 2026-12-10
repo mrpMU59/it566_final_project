@@ -28,4 +28,6 @@ def main():
     service = ExpenseService(database_settings)
     ui = ConsoleUI(service, json_file, csv_file)
     ui.run_main()
-    
+
+if __name__ == "__main__":
+    main()
