@@ -153,3 +153,12 @@ class ConsoleUI:
         if choice == "2" or choice == "3":
             self.service.save_to_database()
             print(f"Saved {self.service.count()} expenses to the database.")
+
+
+    def export_csv(self):
+        filename = self.ask_filename("CSV file name: ", self.csv_file)
+        start, end, category = self.ask_filters()
+        expenses = self.service.get_expenses(start, end, category)
+
+        self.service.export_to_csv(filename, expenses)
+        print(f"Exported {len(expenses)} expenses to {filename}")
