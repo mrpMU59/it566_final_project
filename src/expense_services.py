@@ -60,3 +60,7 @@ class ExpenseServices:
 
     def count(self)
         return len(self.expenses)
+
+
+    def save_to_file(self, filename):
+        JsonStorage(filename).save_all(self.expenses)

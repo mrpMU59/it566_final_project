@@ -7,7 +7,7 @@ import os
 
 from expense import Expense
 
-class JSONStorage:
+class JsonStorage:
     def __init__(self, filename):
         self.filename = filename
 
