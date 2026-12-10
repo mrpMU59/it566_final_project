@@ -33,3 +33,18 @@ class ExpenseServices:
 
         expense = Expense(date, category, description, round(amount, 2))
         self.expenses.append(expense)
+
+
+    def get_expenses(self, start_date=None, end_date=None, category=""):
+        results = []
+        for expense in self.expenses:
+            if start_date is not None and expense.date < start_date:
+                continue
+            if end_date is not None and expense.date > end_date:
+                continue
+            if category != "" and expense.category.lower() != category.lower():
+                continue
+            results.append(expense)
+
+        results.sort(key=get_date) # https://docs.python.org/3/builtins/stdtypes.html#list.sort
+        return results
