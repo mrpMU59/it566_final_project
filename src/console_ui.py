@@ -16,3 +16,28 @@ class ConsoleUI:
         print("4. Save expenses (to a file, the database, or both)")
         print("5. Export expenses to CSV (for Excel)")
         print("6. Quit")
+
+
+    def run_menu(self):
+        while True:
+            self.show_menu()
+            choice = input("Choose an option (1-6): ").strip()
+
+            if choice == "1":
+                self.add_expense()
+            elif choice == "2":
+                self.view_expenses()
+            elif choice == "3":
+                self.open_expenses()
+            elif choice == "4":
+                self.save_expenses()
+            elif choice == "5":
+                self.export_csv()
+            elif choice == "6":
+                print("Goodbye!")
+                break
+            else:
+                print("Please type a number from 1 to 6.")
+
+
+    
