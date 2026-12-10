@@ -63,4 +63,12 @@ class ConsoleUI:
             print("Please type a number greater than zero (example: 12.50).")
 
 
+    def ask_filters(self):
+        print("Leave a filter blank to skip it.")
+
+        start = self.ask_date("Start date (YYYY-MM-DD): ", required=False)
+        end = self.ask_date("End date(YYYY-MM-DD): ", required=False)
+        category = input("Category: ").strip()
+
+        return start, end, category
     
