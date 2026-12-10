@@ -134,5 +134,22 @@ class ConsoleUI:
             self.service.load_from_database()
 
         print(f"Loaded {self.service.count()} expenses.")
-        
-        
+
+
+    def save_expenses(self):
+        print("Save expenses to:")
+        print("  1. A JSON file")
+        print("  2. The database")
+        print("  3. Both")
+        print("  4. Cancel")
+
+        choice = input("Choice: ")
+
+        if choice == "1" or choice == "3":
+            filename = self.ask_filename("Save file as: ", self.json_file)
+            self.service.save_to_file(filename)
+            print(f"Saved {self.service.count()} expenses to {filename}")
+
+        if choice == "2" or choice == "3":
+            self.service.save_to_database()
+            print(f"Saved {self.service.count()} expenses to the database.")
