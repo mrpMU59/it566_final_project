@@ -52,7 +52,11 @@ class ExpenseServices:
 
     def get_total(self, expenses):
         total = 0
-        
+
         for expense in expenses:
             total = total + expense.amount
         return total
+
+
+    def count(self)
+        return len(self.expenses)
