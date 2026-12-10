@@ -74,4 +74,8 @@ class ExpenseServices:
         self.database.save_all(self.expenses)
 
 
+    def load_from_database(self):
+        self.expenses = self.database.load_all()
+
+
     
