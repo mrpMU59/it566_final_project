@@ -40,4 +40,13 @@ class ConsoleUI:
                 print("Please type a number from 1 to 6.")
 
 
-    
+    def ask_date(self, response, required):
+        while True:
+            text = input(response).strip()
+            if text == "" and not required:
+                return None
+
+            try:
+                return datetime.strptime(text, "%Y-%m-%d").date()
+            except ValueError:
+                print("Please use the format YYYY-MM-DD (example: 2026-09-15).")
