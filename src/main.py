@@ -1,8 +1,8 @@
 import sys
 import yaml
 
-from expense import ConsoleUI
-from expense import ExpenseService
+from console_ui import ConsoleUI
+from expense_services import ExpenseServices
 
 DEFAULT_CONFIG_FILE = "config/expense_tracker_config.yaml"
 
@@ -25,9 +25,9 @@ def main():
         sys.exit(1)
 
 
-    service = ExpenseService(database_settings)
+    service = ExpenseServices(database_settings)
     ui = ConsoleUI(service, json_file, csv_file)
-    ui.run_main()
+    ui.run_menu()
 
 if __name__ == "__main__":
     main()

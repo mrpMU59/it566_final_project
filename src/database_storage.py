@@ -39,7 +39,7 @@ class DatabaseStorage:
 
 
     def get_category_id(self, cursor, name):
-        cursor.execute("SELECT INTO categories (name) VALUES (%s)", (name,))
+        cursor.execute("INSERT INTO categories (name) VALUES (%s)", (name,))
         
         return cursor.lastrowid # https://dev.mysql.com/doc/connector-python/en/connector-python-example-cursor-transaction.html
 
@@ -52,16 +52,17 @@ class DatabaseStorage:
             cursor = connection.cursor()
 
             cursor.execute(
-                "SELECT expenses.expense_date, categories.name, expenses.description, expenses.amount "
+                "SELECT expenses.expense_date, categories.name, "
+                "expenses.description, expenses.amount "
                 "FROM expenses "
-                "JOIN categories ON categories.id = expenses.categories_id "
+                "JOIN categories ON categories.id = expenses.category_id "
                 "ORDER BY expenses.expense_date, expenses.id"
             )
 
             expenses = []
             for row in cursor.fetchall():
                 expenses.append(Expense(row[0], row[1], row[2], float(row[3])))
-                return expenses
+            return expenses
 
         except mysql.connector.Error as error:
             raise mysql.connector.Error(

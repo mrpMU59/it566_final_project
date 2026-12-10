@@ -1,7 +1,7 @@
 from expense import Expense
-from expense import CSVExporter
-from expense import JsonStorage
-from expense import DatabaseStorage
+from csv_exporter import CSVExporter
+from json_storage import JsonStorage
+from database_storage import DatabaseStorage
 
 DEFAULT_CATEGORY = "Uncategorized"
 MAX_CATEGORY_LENGTH = 50 # the same size as the database column

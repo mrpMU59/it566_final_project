@@ -20,8 +20,8 @@ class CSVExporter:
                 writer = csv.writer(file) # https://docs.python.org/3/library/csv.html#csv.writer
                 writer.writerow(self.HEADINGS) # https://docs.python.org/3/library/csv.html#csv.writer
             
-            for expense in expenses:
-                writer.writerow([expense.date.isoformat(), expense.category, expense.description, f"{expense.amount:.2f}"])
+                for expense in expenses:
+                    writer.writerow([expense.date.isoformat(), expense.category, expense.description, f"{expense.amount:.2f}"])
 
         except OSError as error: # https://docs.python.org/3/builtins/exceptions.html
             raise OSError(
