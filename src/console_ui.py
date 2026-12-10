@@ -95,4 +95,18 @@ class ConsoleUI:
             print(f"Could not add the expense: {error}")
 
 
-    
+    def view_expenses(self):
+        start, end, category = self.ask_filters()
+        expenses = self.service.get_expenses(start, end, category)
+
+        if len(expenses) == 0:
+            print("No expenses to show.")
+            return
+
+        print()
+        print("Date         Category        Description         Amount")
+        print("-" * 60)
+        for expense in expenses:
+            print(expense)
+        print("-" * 60)
+        print(f"Total: {self.service.get_total(expenses):.2f}")
