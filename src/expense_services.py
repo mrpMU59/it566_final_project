@@ -58,7 +58,7 @@ class ExpenseServices:
         return total
 
 
-    def count(self)
+    def count(self):
         return len(self.expenses)
 
 
@@ -78,4 +78,5 @@ class ExpenseServices:
         self.expenses = self.database.load_all()
 
 
-    
+    def export_to_csv(self, filename, expenses):
+        CSVExporter(filename).export(expenses)
