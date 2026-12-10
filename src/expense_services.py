@@ -64,3 +64,7 @@ class ExpenseServices:
 
     def save_to_file(self, filename):
         JsonStorage(filename).save_all(self.expenses)
+
+
+    def load_from_file(self, filename):
+        self.expenses = JsonStorage(filename).load_all()    
